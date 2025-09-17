@@ -1,0 +1,88 @@
+/****************************************************************
+Tailwind CSS
+*****************************************************************/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/****************************************************************
+CSS Reset
+*****************************************************************/
+*,
+::after,
+::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/****************************************************************
+Global Page Settings
+*****************************************************************/
+body {
+  font-family: "Calibri", "Arial", sans-serif;
+}
+
+.a4-page {
+  width: 220mm;
+  height: 310mm;
+  margin: 0 auto;
+  padding-block: 5mm;
+  box-sizing: border-box;
+  page-break-after: always;
+}
+
+.small-font {
+  font-size: 15px;
+}
+
+.custom-txt {
+  color: #405d72;
+}
+
+.custom-bg {
+  background-color: #0f172a;
+}
+
+@print {
+  .a4-page {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media print {
+  .custom-bg {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: #0f172a !important;
+  }
+}
+
+/****************************************************************
+Global Custom Tailwind Classes
+*****************************************************************/
+.article-wrapper-styles {
+  @apply text-slate-900 mt-1 small-font border-b pb-1 mb-4;
+}
+
+.article-title-wrapper {
+  @apply flex justify-between items-center gap-10;
+}
+
+.live-site-wrapper {
+  @apply custom-txt pl-2 font-bold underline underline-offset-2;
+}
+
+.article-title {
+  @apply font-bold text-xl;
+}
+
+.article-list {
+  @apply flex gap-2;
+}
+
+.skill-wrapper {
+  @apply custom-bg w-max px-2 rounded-sm text-center;
+}
